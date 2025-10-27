@@ -3,116 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Sponsor UltimateOS and support its development.">
-<title>Sponsor UltimateOS</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<title>UltimateOS — The Future of Computing</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif; }
-html { scroll-behavior:smooth; }
-body { background:#0d0d0d; color:#f0f0f0; line-height:1.6; }
+  body {
+    font-family: "Segoe UI", sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #161b22;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #30363d;
+  }
+  header h1 {
+    font-size: 2em;
+    color: #58a6ff;
+  }
+  nav {
+    background: #161b22;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 2px solid #30363d;
+  }
+  nav a {
+    color: #c9d1d9;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav a:hover {
+    color: #58a6ff;
+  }
+  section {
+    padding: 40px 20px;
+    display: none;
+  }
+  section.active {
+    display: block;
+  }
+  .tier {
+    background: #1c2128;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tier:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #58a6ff;
+  }
+  .tier h3 {
+    color: #58a6ff;
+  }
+  button, .paypal-button {
+    background: #238636;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s;
+  }
+  button:hover, .paypal-button:hover {
+    background: #2ea043;
+  }
+  footer {
+    background: #161b22;
+    color: #8b949e;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid #30363d;
+    margin-top: 40px;
+  }
+  /* Thank You Section */
+  #thankyou h1 {
+    color: #58a6ff;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+  }
+  #thankyou p {
+    font-size: 1.2em;
+    color: #c9d1d9;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  #thankyou a {
+    display: inline-block;
+    margin-top: 30px;
+    background: #238636;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+  #thankyou a:hover {
+    background: #2ea043;
+  }
 
-header { background:#1a1a1a; padding:20px 0; text-align:center; position:sticky; top:0; z-index:100; }
-header h1 { font-size:2.5rem; color:#00ff99; margin-bottom:10px; }
-nav a { color:#f0f0f0; margin:0 15px; text-decoration:none; font-weight:bold; transition:0.3s; }
-nav a:hover { color:#00ff99; }
-
-.hero { display:flex; flex-direction:column; align-items:center; justify-content:center; height:60vh; text-align:center; padding:0 20px; background:linear-gradient(135deg, #0d0d0d 0%, #111 100%); }
-.hero h2 { font-size:2.5rem; margin-bottom:20px; animation: fadeIn 1s ease forwards; }
-.hero p { font-size:1.2rem; margin-bottom:30px; max-width:600px; animation: fadeIn 1.5s ease forwards; }
-.btn { background:#00ff99; color:#0d0d0d; padding:15px 30px; text-decoration:none; font-weight:bold; border-radius:8px; transition:0.3s; }
-.btn:hover { background:#00cc77; transform:translateY(-3px); }
-
-section { padding:80px 20px; text-align:center; }
-section h3 { font-size:2rem; margin-bottom:20px; color:#00ff99; }
-section p { max-width:700px; margin:0 auto 30px; font-size:1.1rem; }
-
-.tiers { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; margin-top:40px; }
-.tier { background:#1a1a1a; padding:30px; border-radius:12px; width:280px; transition: transform 0.3s, box-shadow 0.3s; }
-.tier:hover { transform:translateY(-10px); box-shadow:0 10px 25px rgba(0,255,153,0.4); }
-.tier h4 { font-size:1.5rem; margin-bottom:15px; color:#00ff99; }
-.tier p { font-size:1rem; color:#ccc; margin-bottom:15px; }
-.tier .price { font-weight:bold; font-size:1.2rem; color:#00ff99; margin-bottom:15px; }
-
-footer { background:#1a1a1a; padding:20px; text-align:center; font-size:0.9rem; color:#999; }
-
-@keyframes fadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
-
-@media(max-width:900px){.tiers{flex-direction:column; align-items:center;}}
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav {
+      flex-direction: column;
+    }
+    section {
+      padding: 20px 10px;
+    }
+    .tier {
+      margin: 15px 0;
+    }
+  }
 </style>
 </head>
 <body>
-
 <header>
-<h1>UltimateOS</h1>
-<nav>
-<a href="index.html">Home</a>
-<a href="index.html#about">About</a>
-<a href="index.html#features">Features</a>
-<a href="index.html#download">Download</a>
-<a href="#tiers">Sponsor Us</a>
-</nav>
+  <h1>UltimateOS</h1>
+  <p>The Next-Gen Operating System for Every Machine</p>
 </header>
 
-<div class="hero">
-<h2>Sponsor UltimateOS</h2>
-<p>Support the development of UltimateOS and get exclusive perks for power users and developers.</p>
-<a href="#tiers" class="btn">See Sponsorship Tiers</a>
-</div>
+<nav>
+  <a href="#" onclick="showPage('about')">About UltimateOS</a>
+  <a href="#" onclick="showPage('sponsor')">Sponsor Us</a>
+  <a href="#" onclick="showPage('download')">Download</a>
+</nav>
 
-<section id="tiers">
-<h3>Sponsorship Tiers</h3>
-<div class="tiers">
-    <!-- Bronze -->
-    <div class="tier">
-        <h4>Bronze</h4>
-        <p>Show your support and help keep UltimateOS alive.</p>
-        <p class="price">$10 / month</p>
-        <form action="https://www.paypal.com/donate" method="post" target="_blank">
-            <input type="hidden" name="hosted_button_id" value="YOUR_BRONZE_BUTTON_ID">
-            <input type="submit" class="btn" value="Sponsor">
-        </form>
-    </div>
-    <!-- Silver -->
-    <div class="tier">
-        <h4>Silver</h4>
-        <p>Access to beta releases and early updates.</p>
-        <p class="price">$25 / month</p>
-        <form action="https://www.paypal.com/donate" method="post" target="_blank">
-            <input type="hidden" name="hosted_button_id" value="YOUR_SILVER_BUTTON_ID">
-            <input type="submit" class="btn" value="Sponsor">
-        </form>
-    </div>
-    <!-- Gold -->
-    <div class="tier">
-        <h4>Gold</h4>
-        <p>Exclusive Discord role, beta access, and recognition on the website.</p>
-        <p class="price">$50 / month</p>
-        <form action="https://www.paypal.com/donate" method="post" target="_blank">
-            <input type="hidden" name="hosted_button_id" value="YOUR_GOLD_BUTTON_ID">
-            <input type="submit" class="btn" value="Sponsor">
-        </form>
-    </div>
-    <!-- Platinum -->
-    <div class="tier">
-        <h4>Platinum</h4>
-        <p>Full perks plus one-on-one development feedback and name in credits.</p>
-        <p class="price">$100 / month</p>
-        <form action="https://www.paypal.com/donate" method="post" target="_blank">
-            <input type="hidden" name="hosted_button_id" value="YOUR_PLATINUM_BUTTON_ID">
-            <input type="submit" class="btn" value="Sponsor">
-        </form>
-    </div>
-</div>
+<!-- About Section -->
+<section id="about" class="active">
+  <h2>About UltimateOS</h2>
+  <p>UltimateOS is a next-generation operating system designed for speed, stability, and performance. Built to run even on legacy machines, it’s engineered to push what’s possible in an OS.</p>
+  <p>🧠 <strong>Minimum Requirements:</strong> Intel 386 CPU, 32 MB RAM</p>
+  <p>💾 <strong>File Size:</strong> 1.0 GB</p>
+  <p>⚙️ <strong>Core Features:</strong> OSFS file system, custom kernel, full VGA support, advanced driver management, and lightweight GUI.</p>
 </section>
 
-<section id="contact">
-<h3>Contact Us</h3>
-<p>Questions about sponsorship or perks? Email us at <a href="mailto:sponsor@ultimateos.com" style="color:#00ff99;">sponsor@ultimateos.com</a>.</p>
+<!-- Sponsor Section -->
+<section id="sponsor">
+  <h2>Sponsor UltimateOS</h2>
+  <p>Your support helps us continue building and improving UltimateOS for everyone. Choose a tier below!</p>
+
+  <!-- Tiers -->
+  <div class="tier">
+    <h3>🥉 Bronze — $2/month</h3>
+    <p>Basic support, early news.</p>
+    <form action="https://www.paypal.com/donate" method="post" target="_blank">
+      <input type="hidden" name="business" value="YOUR_PAYPAL_EMAIL@example.com" />
+      <input type="hidden" name="item_name" value="UltimateOS Bronze Tier" />
+      <input type="hidden" name="currency_code" value="USD" />
+      <input type="hidden" name="return" value="https://noamcorp.github.io/UltimateOS/?thankyou=true">
+      <input type="hidden" name="cancel_return" value="https://noamcorp.github.io/UltimateOS/">
+      <button type="submit" class="paypal-button">Support Bronze</button>
+    </form>
+  </div>
+
+  <div class="tier">
+    <h3>🥈 Copper — $4/month</h3>
+    <p>Includes dev previews and changelog mentions.</p>
+    <form action="https://www.paypal.com/donate" method="post" target="_blank">
+      <input type="hidden" name="business" value="YOUR_PAYPAL_EMAIL@example.com" />
+      <input type="hidden" name="item_name" value="UltimateOS Copper Tier" />
+      <input type="hidden" name="currency_code" value="USD" />
+      <input type="hidden" name="return" value="https://noamcorp.github.io/UltimateOS/?thankyou=true">
+      <input type="hidden" name="cancel_return" value="https://noamcorp.github.io/UltimateOS/">
+      <button type="submit" class="paypal-button">Support Copper</button>
+    </form>
+  </div>
+
+  <div class="tier">
+    <h3>💎 Iron — $3/month</h3>
+    <p>Early news and feature previews.</p>
+    <form action="https://www.paypal.com/donate" method="post" target="_blank">
+      <input type="hidden" name="business" value="YOUR_PAYPAL_EMAIL@example.com" />
+      <input type="hidden" name="item_name" value="UltimateOS Iron Tier" />
+      <input type="hidden" name="currency_code" value="USD" />
+      <input type="hidden" name="return" value="https://noamcorp.github.io/UltimateOS/?thankyou=true">
+      <input type="hidden" name="cancel_return" value="https://noamcorp.github.io/UltimateOS/">
+      <button type="submit" class="paypal-button">Support Iron</button>
+    </form>
+  </div>
+
+  <div class="tier">
+    <h3>🪨 Stone — $5/month</h3>
+    <p>Early access to development builds.</p>
+    <form action="https://www.paypal.com/donate" method="post" target="_blank">
+      <input type="hidden" name="business" value="YOUR_PAYPAL_EMAIL@example.com" />
+      <input type="hidden" name="item_name" value="UltimateOS Stone Tier" />
+      <input type="hidden" name="currency_code" value="USD" />
+      <input type="hidden" name="return" value="https://noamcorp.github.io/UltimateOS/?thankyou=true">
+      <input type="hidden" name="cancel_return" value="https://noamcorp.github.io/UltimateOS/">
+      <button type="submit" class="paypal-button">Support Stone</button>
+    </form>
+  </div>
+
+  <div class="tier">
+    <h3>🔩 Aluminum — $10/month</h3>
+    <p>Recognition in changelog.</p>
+    <form action="https://www.paypal.com/donate" method="post" target="_blank">
+      <input type="hidden" name="business" value="YOUR_PAYPAL_EMAIL@example.com" />
+      <input type="hidden" name="item_name" value="UltimateOS Aluminum Tier" />
+      <input type="hidden" name="currency_code" value="USD" />
+      <input type="hidden" name="return" value="https://noamcorp.github.io/UltimateOS/?thankyou=true">
+      <input type="hidden" name="cancel_return" value="https://noamcorp.github.io/UltimateOS/">
+      <button type="submit" class="paypal-button">Support Aluminum</button>
+    </form>
+  </div>
+
+  <div class="tier">
+    <h3>⚙️ Tin — $20/month</h3>
+    <p>Private builds + contributor credits.</p>
+    <form action="https://www.paypal.com/donate" method="post" target="_blank">
+      <input type="hidden" name="business" value="YOUR_PAYPAL_EMAIL@example.com" />
+      <input type="hidden" name="item_name" value="UltimateOS Tin Tier" />
+      <input type="hidden" name="currency_code" value="USD" />
+      <input type="hidden" name="return" value="https://noamcorp.github.io/UltimateOS/?thankyou=true">
+      <input type="hidden" name="cancel_return" value="https://noamcorp.github.io/UltimateOS/">
+      <button type="submit" class="paypal-button">Support Tin</button>
+    </form>
+  </div>
+
+  <div class="tier">
+    <h3>🥇 Gold — $50/month</h3>
+    <p>VIP supporter, private chat + early builds.</p>
+    <form action="https://www.paypal.com/donate" method="post" target="_blank">
+      <input type="hidden" name="business" value="YOUR_PAYPAL_EMAIL@example.com" />
+      <input type="hidden" name="item_name" value="UltimateOS Gold Tier" />
+      <input type="hidden" name="currency_code" value="USD" />
+      <input type="hidden" name="return" value="https://noamcorp.github.io/UltimateOS/?thankyou=true">
+      <input type="hidden" name="cancel_return" value="https://noamcorp.github.io/UltimateOS/">
+      <button type="submit" class="paypal-button">Support Gold</button>
+    </form>
+  </div>
+</section>
+
+<!-- Download Section -->
+<section id="download">
+  <h2>Download UltimateOS</h2>
+  <p>Latest Build: <strong>UltimateOS Dev Edition v100</strong></p>
+  <p>File Size: <strong>1.0 GB</strong></p>
+  <p>Minimum Requirements: Intel 386 CPU, 32 MB RAM</p>
+  <a href="https://noamcorp.github.io/UltimateOS/UltimateOS.iso" download>
+    <button>⬇ Download Now</button>
+  </a>
+</section>
+
+<!-- Thank You Section -->
+<section id="thankyou">
+  <h1>💚 Thank You for Supporting UltimateOS!</h1>
+  <p>Your contribution keeps UltimateOS alive, evolving, and improving for everyone. You are officially part of our journey!</p>
+  <a href="#" onclick="showPage('about')">Back to Home</a>
 </section>
 
 <footer>
-&copy; 2025 UltimateOS. All rights reserved.
+  <p>© 2025 UltimateOS Project. All rights reserved.</p>
 </footer>
 
+<script>
+function showPage(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+// Auto-show Thank You if redirected from PayPal
+window.addEventListener('load', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('thankyou') === 'true') {
+    showPage('thankyou');
+  } else {
+    showPage('about'); // default section
+  }
+});
+</script>
 </body>
 </html>
